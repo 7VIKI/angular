@@ -1,0 +1,5 @@
+/* Shared navbar and cart badge */
+.navbar .cart { position: relative; }
+.navbar .cart-count { position: absolute; top: -8px; right: -10px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: #ff6438; color: white; font: 600 11px/18px Arial, sans-serif; text-align: center; box-sizing: border-box; pointer-events: none; }
+.navbar .cart-count[hidden] { display: none !important; }
+.menu-item-details, .menu-item-details:hover { text-decoration: none; color: inherit; }

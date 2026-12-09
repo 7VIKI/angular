@@ -1,0 +1,65 @@
+<app-navbar></app-navbar>
+
+    <main class="register-page">
+      <section class="register-card" aria-labelledby="register-title">
+        <header class="register-header">
+          <h1 id="register-title">Create Account</h1>
+          <p>Join us today</p>
+        </header>
+
+        <form class="register-form" id="registerForm" #f="ngForm" (ngSubmit)="submit(f)">
+          <div class="name-fields">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input id="firstName" name="firstName" type="text" placeholder="John" autocomplete="given-name"  required
+               ngModel />
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input id="lastName" name="lastName" type="text" placeholder="Doe" autocomplete="family-name"required ngModel />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you&#64;example.com" autocomplete="email" required email
+             ngModel />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+
+            <div class="password-wrapper">
+              <input  id="password"  name="password"  [type]="showPassword ? 'text' : 'password'" required placeholder="Enter your password" autocomplete="new-password" minlength="8" [pattern]="passwordPattern" aria-describedby="password-rules" ngModel />
+
+              <button class="password-toggle" type="button" aria-label="Show password"[attr.aria-pressed]="showPassword" (click)="showPassword=!showPassword">
+                <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg"  width="17" height="17" viewBox="0 0 24 24" fill="none"  stroke="currentColor" stroke-width="1.8" stroke-linecap="round"  stroke-linejoin="round"  aria-hidden="true"
+                >
+                  <path
+                    d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+
+            <ul class="password-rules" id="password-rules">
+              <li>At least 8 characters</li>
+              <li>Uppercase and lowercase letters</li>
+              <li>At least one number</li>
+            </ul>
+          </div>
+
+          <button class="submit-button" type="submit" [disabled]="busy">
+            {{ busy ? 'Creating account...' : 'Create Account' }}
+          </button>
+
+          <p class="login-prompt">
+            Already have an account?
+            <a routerLink="/login">Sign in</a>
+          </p>
+        @if (message) { <p class="register-message" role="alert">{{message}}</p> }</form>
+      </section>
+    </main>
+  

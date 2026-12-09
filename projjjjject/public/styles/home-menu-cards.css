@@ -1,0 +1,54 @@
+/* Shared card design, scoped to Home and Menu only. */
+.foodie-home.popular { padding: 60px 24px 44px; }
+.foodie-home > h1 { font-size: 30px; line-height: 1.2; margin: 0 0 30px; color: #111; }
+.foodie-home #menu-container.foodie-cards { max-width: 1500px; width: 100%; padding: 0; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.foodie-menu #menu-container.foodie-cards { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; padding: 0; margin: 0; max-width: none; }
+#menu-container.foodie-cards .menu-item { height: auto; min-height: 0; display: flex; flex-direction: column; border-radius: 14px; box-shadow: 0 1px 3px #0002; background: white; }
+#menu-container.foodie-cards .menu-item-details { display: flex; flex-direction: column; flex: 1; min-width: 0; text-decoration: none; color: inherit; }
+#menu-container.foodie-cards .menu-item img { width: 100%; height: 192px; min-height: 0; object-fit: cover; }
+.foodie-home #menu-container.foodie-cards .menu-item img { height: clamp(160px,10.6vw,200px); }
+#menu-container.foodie-cards .dish-copy { padding: 24px 15px 0; text-align: left; }
+#menu-container.foodie-cards .menu-item h3 { margin: 0 0 12px; font-size: 18px; font-weight: 700; line-height: 1.3; color: #111; }
+#menu-container.foodie-cards .menu-item .dish-description { margin: 0 0 8px; font-size: 14px; line-height: 1.45; color: #737373; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.foodie-menu #menu-container.foodie-cards .dish-description { min-height: 40px; }
+#menu-container.foodie-cards .dish-rating { display: flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px; margin: 0 0 8px; color: #222; }
+.dish-rating span, .rating-star { color: #fb9224; font-size: 18px; line-height: 1; }
+#menu-container.foodie-cards .menu-item .menu-price { margin: 0; color: #ff6037; font-size: 23px; line-height: 1.3; font-weight: 700; }
+#menu-container.foodie-cards .menu-item button { width: calc(100% - 30px); margin: 24px 15px 15px; height: 36px; min-height: 36px; border: 0; border-radius: 8px; background: #ff6535; color: #fff; font-size: 14px; font-weight: 400; }
+#menu-container.foodie-cards .menu-item button:hover { background: #ee5028; }
+#menu-container.foodie-cards .menu-item button:disabled { opacity: .6; cursor: not-allowed; }
+.foodie-home #menu-container.foodie-cards .menu-item button { margin-top: 42px; }
+.foodie-cards .no-products { grid-column: 1/-1; color: #666; padding: 25px; }
+.dish-message { color: #555; margin: 0 0 12px; overflow-wrap: anywhere; }
+main.foodie-menu { width: 100%; max-width: 1480px; padding: 86px 24px 40px; margin: auto; display: grid; grid-template-columns: 276px minmax(0,1fr); column-gap: 38px; row-gap: 26px; align-items: start; }
+.foodie-menu .menu-heading { grid-column: 2; }
+.menu-heading h1 { font-size: 30px; color: #111; line-height: 1.2; margin: 0 0 6px; }
+.menu-heading p { font-size: 16px; color: #777; }
+main.foodie-menu > .menu-filters { grid-column: 1; grid-row: 2; max-width: none; gap: 20px; padding: 8px 0 0; color: #111; font-size: 14px; }
+.foodie-menu .menu-content { grid-column: 2; grid-row: 2; }
+.foodie-menu .menu-filters h2 { font-size: 20px; margin: 0 0 4px; }
+.foodie-menu .filter-field { gap: 6px; }
+.foodie-menu .filter-field label { font-size: 14px; font-weight: 400; color: #111; }
+.foodie-menu .filter-field input { height: 36px; min-height: 36px; font-size: 14px; border: 1px solid #e1e1e1; background: #f5f5f5; }
+.category-filters { border: 0; margin: 0; padding: 0; display: grid; gap: 7px; }
+.category-filters legend { margin-bottom: 10px; }
+.category-filters label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.category-filters input { width: 16px; height: 16px; margin: 0; accent-color: #ff6535; }
+.vegetarian-toggle { display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+.vegetarian-toggle input { appearance: none; width: 32px; height: 18px; border-radius: 20px; background: #e6e6e6; position: relative; cursor: pointer; }
+.vegetarian-toggle input::before { content: ''; position: absolute; width: 14px; height: 14px; border-radius: 50%; top: 2px; left: 2px; background: #111; transition: transform .15s; }
+.vegetarian-toggle input:checked { background: #ff6535; }
+.vegetarian-toggle input:checked::before { transform: translateX(14px); background: white; }
+.range-field { display: flex; flex-direction: column; gap: 8px; }
+.range-field input { width: 100%; accent-color: #f45b35; margin: 0; cursor: pointer; }
+.range-field span { color: #737373; font-size: 14px; }
+.foodie-menu #reset-filters { font-size: 14px; border-color: #e1e1e1; background: #f5f5f5; }
+.navbar { border-bottom: 1px solid #e5e5e5; }
+@media(max-width:1200px){main.foodie-menu{grid-template-columns:230px minmax(0,1fr);column-gap:24px}.foodie-menu #menu-container.foodie-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:960px){.foodie-menu #menu-container.foodie-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.foodie-home #menu-container.foodie-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){main.foodie-menu{grid-template-columns:minmax(0,1fr);padding:80px 16px 32px;gap:20px}.foodie-menu .menu-heading,.foodie-menu .menu-content,main.foodie-menu > .menu-filters{grid-column:1;grid-row:auto}.foodie-home.popular{padding:40px 16px}.foodie-home #menu-container.foodie-cards{gap:16px}#menu-container.foodie-cards .menu-item img{height:160px}.foodie-home #menu-container.foodie-cards .menu-item button{margin-top:24px}}
+@media(max-width:450px){.foodie-home #menu-container.foodie-cards,.foodie-menu #menu-container.foodie-cards{grid-template-columns:1fr}}
+
+.range-field input[type="range"] { appearance: none; height: 6px; border: 0; border-radius: 8px; background: linear-gradient(to right,#ef5736 0%,#ef5736 var(--range-fill,0%),#f0f0f0 var(--range-fill,0%),#f0f0f0 100%); margin: 4px 0; }
+.range-field input[type="range"]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; background: #fff; border: 1px solid #ff6535; border-radius: 50%; }
+.range-field input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; background: #fff; border: 1px solid #ff6535; border-radius: 50%; }

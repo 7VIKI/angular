@@ -1,0 +1,55 @@
+<header class="navbar" [class.scrolled]="scrolled()">
+        <div class="nav-container">
+            <a routerLink="/" (click)="close()" class="logo">Foodie</a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+                <a routerLink="/menu" routerLinkActive="active">Menu</a>
+               
+            </nav>
+
+            <div class="nav-right">
+                <a routerLink="/cart" class="cart" aria-label="Shopping cart">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 3h2l2.5 12h11l3-9H6"/>
+                        <circle cx="9" cy="19" r="1"/>
+                        <circle cx="18" cy="19" r="1"/>
+                    </svg>
+                    <span class="cart-count" id="cart-count" aria-live="polite" [hidden]="api.cartCount() === 0">{{api.cartCount()}}</span>
+                </a>
+
+                <a routerLink="/login"  id="loginBtn" class="login" [hidden]="api.loggedIn()">Login</a>
+                <a routerLink="/register" id="signupBtn" class="signup" [hidden]="api.loggedIn()">Sign Up</a>
+                
+               <a routerLink="/profile" class="profile" id="profileBtn" [hidden]="!api.loggedIn()" aria-label="Profile">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                width="23" height="23" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+    </svg>
+</a>
+            </div>
+            <button class="burger-toggle" type="button" (click)="toggle()" [attr.aria-expanded]="open()" aria-controls="mobile-navigation" [attr.aria-label]="open() ? 'Close menu' : 'Open menu'">
+              @if (open()) { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg> }
+              @else { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg> }
+            </button>
+        </div>
+        @if (open()) {
+          <nav class="mobile-navigation" id="mobile-navigation" aria-label="Mobile navigation">
+            <a routerLink="/" (click)="close()" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+            <a routerLink="/menu" (click)="close()" routerLinkActive="active">Menu</a>
+            <a routerLink="/cart" (click)="close()">Shopping Cart <span class="mobile-count">{{api.cartCount()}}</span></a>
+            @if (api.loggedIn()) {
+              <a routerLink="/profile" (click)="close()">Profile / Personal Info</a>
+              <a routerLink="/profile" [queryParams]="{tab:'password'}" (click)="close()">Change Password</a>
+              <a routerLink="/profile" [queryParams]="{tab:'account'}" (click)="close()">Account Settings</a>
+              <button type="button" (click)="logout()">Log out</button>
+            } @else {
+              <a routerLink="/login" (click)="close()">Login</a>
+              <a routerLink="/register" (click)="close()">Sign Up</a>
+            }
+          </nav>
+        }
+    </header>

@@ -1,0 +1,198 @@
+
+
+ <app-navbar></app-navbar>
+
+  <main class="page-container">
+
+  
+    <section class="product-details" id="product-details">
+      @if (current; as p) {
+        <div class="product-gallery">
+          <img class="product-main-image" [src]="p.image" [alt]="p.name">
+        </div>
+        <div class="product-info">
+          <h1 class="product-title">{{ p.name }}</h1>
+          @if (rating(p); as r) {
+            <div class="product-rating">
+              <span class="rating-stars" aria-hidden="true">
+                @for (star of stars; track star) {
+                  <span [class.empty-star]="star > r">{{ star <= r ? '★' : '☆' }}</span>
+                }
+              </span>
+              <span class="rating-value">({{ r.toFixed(1) }} rating)</span>
+            </div>
+          }
+          <p class="product-price">{{ price(p.price) }}</p>
+          @if (p.isVegetarian === true || p.vegetarian === true || p.vegeterian === true) {
+            <span class="product-badge">♧ Vegetarian</span>
+          }
+          <p class="product-description">{{ p.description }}</p>
+          @if (ingredients(p).length) {
+            <section class="ingredients-section">
+              <h3 class="details-heading">Ingredients:</h3>
+              <ul class="ingredients-list">
+                @for (ingredient of ingredients(p); track $index) {
+                  <li>{{ ingredient }}</li>
+                }
+              </ul>
+            </section>
+          }
+          @if (preparation(p); as method) {
+            <section class="preparation-section">
+              <h3 class="details-heading">Preparation Method:</h3>
+              <p class="preparation-text">{{ method }}</p>
+            </section>
+          }
+          <div class="purchase-controls">
+            <div class="quantity-control">
+              <button type="button" class="quantity-btn" aria-label="Decrease quantity" [disabled]="quantity <= 1" (click)="quantity = quantity - 1">−</button>
+              <span class="quantity-value">{{ quantity }}</span>
+              <button type="button" class="quantity-btn" aria-label="Increase quantity" (click)="quantity = quantity + 1">+</button>
+            </div>
+            @if (quantity > 1) { <strong>{{ price(p.price * quantity) }}</strong> }
+          </div>
+          <button type="button" class="add-to-cart" [disabled]="busy" (click)="add(p.id, quantity)">Add to Cart</button>
+          @if (message) { <p role="status">{{ message }}</p> }
+        </div>
+      } @else {
+        <p class="loading-state">{{ loading ? 'Loading...' : (message || 'Product not found') }}</p>
+      }
+    </section>
+
+  
+    <section class="related-section">
+      <h2>You May Also Like</h2>
+
+      <div
+        class="related-products"
+        id="related-products"
+        aria-live="polite"
+      >
+        @for(p of related; track p.id){<article class="product-card"><a class="card-image-link" [routerLink]="['/details']" [queryParams]="{id:p.id}"><img class="card-image" [src]="p.image" [alt]="p.name"></a><div class="card-content"><h3>{{p.name}}</h3><p>{{p.description}}</p><p class="card-price">{{price(p.price)}}</p><button class="add-to-cart" [disabled]="busy" (click)="add(p.id)">Add to Cart</button></div></article>}
+      </div>
+    </section>
+
+  </main>
+
+
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+
+
+
+
+<footer class="site-footer">
+  <div class="footer-container">
+
+   
+    <section class="footer-column footer-brand" aria-label="About Foodie">
+      <h2 class="footer-logo">Foodie</h2>
+
+      <p class="footer-description">
+        Delicious food delivered to your door
+      </p>
+
+      <nav class="social-links" aria-label="Social media">
+        <a
+          href="https://www.facebook.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v2H6v4h3v6h4v-6h3.3l.7-4h-4V9c0-.7.3-1 1-1Z"/>
+          </svg>
+        </a>
+
+        <a
+          href="https://www.instagram.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle class="icon-dot" cx="17.5" cy="6.8" r="1"/>
+          </svg>
+        </a>
+
+        <a
+          href="https://x.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X (Twitter)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 5.9a8 8 0 0 1-2.4.7 4.2 4.2 0 0 0 1.8-2.3 8.4 8.4 0 0 1-2.7 1 4.2 4.2 0 0 0-7.2 3.8A11.9 11.9 0 0 1 2.9 4.8a4.2 4.2 0 0 0 1.3 5.6 4.1 4.1 0 0 1-1.9-.5v.1a4.2 4.2 0 0 0 3.4 4.1 4.2 4.2 0 0 1-1.9.1 4.2 4.2 0 0 0 3.9 2.9A8.4 8.4 0 0 1 1.5 19a11.9 11.9 0 0 0 18.3-10 8.5 8.5 0 0 0 2.2-2.2Z"/>
+          </svg>
+        </a>
+      </nav>
+    </section>
+
+
+    <section class="footer-column" aria-labelledby="footer-contact">
+      <h3 class="footer-heading" id="footer-contact">Contact</h3>
+
+      <address class="contact-details">
+        <p>123 Food Street</p>
+        <p>City, State 12345</p>
+        <p>
+          Phone:
+          <a href="tel:+15551234567">(555) 123-4567</a>
+        </p>
+        <p>Mon-Sun: 10AM - 10PM</p>
+      </address>
+    </section>
+
+
+    <nav class="footer-column" aria-labelledby="footer-quick-links">
+      <h3 class="footer-heading" id="footer-quick-links">
+        Quick Links
+      </h3>
+
+      <ul class="footer-links">
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </nav>
+
+
+    <section class="footer-column" aria-labelledby="footer-newsletter">
+      <h3 class="footer-heading" id="footer-newsletter">
+        Newsletter
+      </h3>
+
+      <p class="newsletter-description">
+        Subscribe to get special offers
+      </p>
+
+      <form class="newsletter-form" (submit)="$event.preventDefault()">
+        <label class="visually-hidden" for="newsletter-email">
+          Your email
+        </label>
+
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          placeholder="Your email"
+          autocomplete="email"
+          required
+        />
+
+        <button type="submit">Subscribe</button>
+      </form>
+    </section>
+
+  </div>
+</footer>
+

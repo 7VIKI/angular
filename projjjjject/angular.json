@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "projects": {
+    "foodie": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "tsConfig": "tsconfig.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "outputPath": "dist/foodie"
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "foodie:build"
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": "fb04dd9e-a915-4c6c-85bd-7c9ab40c43c6"
+  }
+}
